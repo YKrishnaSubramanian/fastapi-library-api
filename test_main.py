@@ -28,4 +28,4 @@ def test_get_one_author():
 def test_author_not_found():
     response = client.get("/api/authors/800")
     assert response.status_code == 404
-    assert response.json()["detail"] == "Author not founs"
+    assert response.json()["detail"] == "Author not found"
