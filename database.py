@@ -8,7 +8,15 @@ engine = create_engine(DATABASE_URL)
 
 #3 A session facttory 
 
-sessionLocal = sessionmaker(bind=engine)
+SessionLocal = sessionmaker(bind=engine)
 
 # base class for tables
-base = declarative_base()
+Base = declarative_base()
+
+
+def get_db():
+    db = SessionLocal()    
+    try:
+        yield db           
+    finally:
+        db.close()         
