@@ -1,4 +1,6 @@
 from fastapi import APIRouter, Depends, HTTPException
+from database import get_db
+from models import OrderDB
 from pydantic import BaseModel
 from dependencies import check_admin
 router = APIRouter()
@@ -14,28 +16,33 @@ class Order(BaseModel):
 
 #get method 
 @router.get("/orders")
-def get_orders(_=Depends(check_admin)):
-    return orders
+def get_orders(db:Session = Depends(get_db),_=Depends(check_admin)):
+    return db.query(OrderDB).all()
 
 #get method with parameters
 @router.get("/orders/{order_id}")
-def get_order(order_id : int):
-    if order_id not in orders:
+def get_order(order_id : int,db:Session = Depends(get_db), _=Depends(check_admin)):
+    order = db.query(OrderDB).filter(OrderDB.id == order_id).first()
+    if order is None:
         raise HTTPException(status_code = 404, detail = "order not found")
-    return orders[order_id]
+    return order
 
 #post method 
 @router.post("/orders")
-def add_order(order:Order,_=Depends(check_admin)):
-    new_id = len(orders) + 1
-    orders[new_id] = {"book_id":order.book_id,"quantity":order.quantity}
-    return {"message": "order added","id":new_id}
+def add_order(order:Order,_=Depends(check_admin),db:Session = Depends(get_db)):
+    new_order = OrderDB(book_id = order.book_id,quantity=order.quantity)
+    db.add(new_order)
+    db.commit()
+    db.refresh(new_order)
+    return {"message": "order added","id":new_order.id}
 
 #delete method 
 @router.delete("/orders/{order_id}")
-def delete_order(order_id : int,_=Depends(check_admin)):
-     if order_id not in orders:
+def delete_order(order_id : int,_=Depends(check_admin),db:Session = Depends(get_db)):
+    exisisting = db.query(OrderDB).filter(OrderDB.id == order_id).first()
+    if exisisting is None:
         raise HTTPException(status_code = 404, detail = "order not found")
-     del orders[order_id]
-     return {"message":"order deleted"}
+    db.delete(exisisting)
+    db.commit()
+    return {"message":"order deleted"}
     

@@ -8,3 +8,26 @@ class BookDB(Base):
     id = Column(Integer, primary_key=True)
     title = Column(String)
     author = Column(String)
+
+
+class OrderDB(Base):
+    __tablename__ = 'orders'
+    id = Column(Integer,primary_key=True)
+    book_id = Column(Integer)
+    quantity = Column(Integer)
+
+
+class UserDB(Base):
+    __tablename__ = 'users'
+    id = Column(Integer,primary_key=True)
+    username = Column(String)
+    email = Column(String)
+    age = Column(Integer)
+
+
+class AuthorDB(Base):
+    __tablename__ = "authors"
+    id = Column(Integer,primary_key=True)
+    name = Column(String)
+    country = Column(String)
+    birth_year = Column(Integer)
