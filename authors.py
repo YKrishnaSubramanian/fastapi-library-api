@@ -3,6 +3,7 @@ from pydantic import BaseModel, Field
 from dependencies import check_admin
 from models import AuthorDB
 from database import get_db
+from sqlalchemy.orm import Session
 router = APIRouter()
 
 authors = {

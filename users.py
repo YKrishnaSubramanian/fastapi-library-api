@@ -3,6 +3,7 @@ from pydantic import BaseModel, Field, EmailStr
 from dependencies import check_admin
 from models import UserDB
 from database import get_db
+from sqlalchemy.orm import Session
 router = APIRouter()
 
 users = users = {
