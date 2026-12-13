@@ -20,9 +20,11 @@ class OrderDB(Base):
 class UserDB(Base):
     __tablename__ = 'users'
     id = Column(Integer,primary_key=True)
-    username = Column(String)
+    username = Column(String,unique = True)
     email = Column(String)
     age = Column(Integer)
+    hashed_password = Column(String)
+    role = Column(String,default = None)
 
 
 class AuthorDB(Base):
