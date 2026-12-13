@@ -3,6 +3,7 @@ from database import get_db
 from models import OrderDB
 from pydantic import BaseModel
 from dependencies import check_admin
+from sqlalchemy.orm import Session
 router = APIRouter()
 orders = {
     1: {"book_id": 1, "quantity": 2},
